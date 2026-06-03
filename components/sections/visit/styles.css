@@ -94,7 +94,7 @@
 }
 
 .visit-body {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.65;
   color: var(--cream-ink-2);
   margin: 0;
@@ -124,8 +124,8 @@
 }
 .visit-detail dd {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 15px;
+  line-height: 1.55;
   color: var(--cream-ink);
   letter-spacing: 0.01em;
 }
@@ -157,7 +157,8 @@
   font-weight: 600;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  padding: 13px 22px;
+  padding: 14px 24px;
+  min-height: 44px;
   border-radius: 3px;
   border: 1px solid var(--cream-gold-bright);
   transition: background 220ms ease, color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
@@ -203,8 +204,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 1px solid var(--cream-gold-line);
   color: var(--cream-ink);

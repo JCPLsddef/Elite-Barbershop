@@ -4,8 +4,6 @@
    .section-about-aesop so it never leaks into other pages.
    ========================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&display=swap');
-
 .section-about-aesop {
   background: linear-gradient(to bottom, #FFFFFF);
   color: #1a1a1a;
@@ -145,7 +143,7 @@
   font-size: 26px;
   color: #1a1a1a;
   text-align: center;
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-display), 'Bodoni Moda', Georgia, serif;
   border-top: 1px solid #B68B3C;
   padding-top: 28px;
   position: relative;

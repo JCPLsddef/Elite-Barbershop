@@ -144,8 +144,8 @@
 }
 
 .about-showcase-copy {
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: 16px;
+  line-height: 1.7;
   color: var(--as-ink-2);
   margin: 0 0 16px;
   text-wrap: pretty;
@@ -226,7 +226,8 @@
   text-transform: uppercase;
   font-weight: 500;
   color: var(--as-ink);
-  padding: 14px 22px;
+  padding: 14px 24px;
+  min-height: 44px;
   border: 1px solid var(--as-gold-line);
   background: transparent;
   transition:

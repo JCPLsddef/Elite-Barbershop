@@ -4,11 +4,11 @@
    ========================================================= */
 
 .elite-faq-section {
-  background: #000;
-  color: #fff;
-  padding: 60px 20px 60px;
+  background: var(--color-surface-0);
+  color: var(--color-ink-primary);
+  padding: 64px 24px;
   text-align: center;
-  font-family: var(--font-body), var(--font-body), 'Manrope', system-ui, sans-serif;
+  font-family: var(--font-body), 'Manrope', system-ui, sans-serif;
 }
 
 .elite-faq-section .faq-container {
@@ -18,29 +18,29 @@
 
 .elite-faq-section .faq-title {
   font-size: 2.6rem;
-  margin: 0 0 60px;
-  color: #D4AF37;
+  margin: 0 0 56px;
+  color: var(--color-gold-200);
   text-transform: uppercase;
-  font-family: var(--font-display), 'Playfair Display', serif;
-  letter-spacing: 2px;
-  text-shadow: 0 0 10px rgba(212, 175, 55, 0.27);
+  font-family: var(--font-display), 'Bodoni Moda', Georgia, serif;
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
 }
 
 .elite-faq-section .faq-accordion {
-  border-top: 1px solid #333;
+  border-top: 1px solid var(--color-border-default);
   text-align: left;
 }
 
 .elite-faq-section .faq-item {
-  border-bottom: 1px solid #333;
+  border-bottom: 1px solid var(--color-border-default);
   border-left: 4px solid transparent;
   padding: 24px 0;
   transition: background 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease, padding-left 0.3s ease;
 }
 
 .elite-faq-section .faq-item.is-open {
-  background: #111;
-  border-left-color: #D4AF37;
+  background: var(--color-surface-2);
+  border-left-color: var(--color-gold-200);
   box-shadow: inset 0 0 20px rgba(212, 175, 55, 0.1);
   padding-left: 16px;
 }
@@ -48,9 +48,10 @@
 .elite-faq-section .faq-question {
   background: none;
   border: 0;
-  color: #fff;
+  color: var(--color-ink-primary);
   font-size: 1.2rem;
   font-weight: 600;
+  min-height: 44px;
   width: 100%;
   text-align: left;
   cursor: pointer;
@@ -64,19 +65,19 @@
 }
 
 .elite-faq-section .faq-question:hover {
-  color: #D4AF37;
+  color: var(--color-gold-200);
 }
 
 .elite-faq-section .faq-question-text {
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.04em;
   flex: 1;
 }
 
 .elite-faq-section .faq-icon {
   font-size: 2rem;
   font-weight: 300;
-  color: #D4AF37;
+  color: var(--color-gold-200);
   line-height: 1;
   transition: transform 0.3s ease;
   flex-shrink: 0;
@@ -105,33 +106,33 @@
 }
 
 .elite-faq-section .faq-answer p {
-  color: #ccc;
+  color: var(--color-ink-secondary);
   font-size: 1.05rem;
   line-height: 1.7;
   margin: 0;
-  max-width: 800px;
+  max-width: 70ch;
 }
 
 .elite-faq-section .faq-copyright {
-  margin-top: 60px;
+  margin-top: 64px;
   padding-top: 40px;
   font-size: 0.95rem;
-  color: #777;
+  color: var(--color-ink-faint);
   text-align: center;
 }
 
 .elite-faq-section .faq-copyright .gold {
-  color: #B68B3C;
+  color: var(--color-gold-400);
   font-weight: 600;
 }
 
 @media (max-width: 768px) {
-  .elite-faq-section { padding: 40px 16px 50px; }
+  .elite-faq-section { padding: 48px 16px; }
   .elite-faq-section .faq-title {
     font-size: 1.7rem;
     margin-bottom: 40px;
   }
   .elite-faq-section .faq-question { font-size: 1rem; }
-  .elite-faq-section .faq-answer p { font-size: 0.95rem; }
+  .elite-faq-section .faq-answer p { font-size: 1rem; }
   .elite-faq-section .faq-copyright { font-size: 0.85rem; }
 }

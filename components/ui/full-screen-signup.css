@@ -217,8 +217,8 @@
 }
 
 .fss-welcome {
-  font-size: 13.5px;
-  line-height: 1.55;
+  font-size: 15px;
+  line-height: 1.6;
   color: var(--fss-ink-2);
   margin: 0;
   text-wrap: pretty;
@@ -247,12 +247,13 @@
 .fss-field select,
 .fss-field textarea {
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 16px;
   color: var(--fss-ink);
   background: var(--fss-input-bg);
   border: 1px solid var(--fss-gold-line);
   border-radius: 4px;
-  padding: 11px 13px;
+  padding: 12px 14px;
+  min-height: 44px;
   width: 100%;
   outline: none;
   transition: border-color 200ms ease, box-shadow 200ms ease, background 200ms ease;
@@ -321,6 +322,7 @@
   border: 1px solid var(--fss-gold-bright);
   border-radius: 4px;
   padding: 14px 18px;
+  min-height: 44px;
   cursor: pointer;
   transition: background 200ms ease, transform 200ms ease, box-shadow 200ms ease;
 }
@@ -364,10 +366,10 @@
   margin: 0 0 8px;
 }
 .fss-success-body {
-  font-size: 13.5px;
+  font-size: 15px;
   color: var(--fss-ink-2);
   margin: 0;
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 /* ---------- Reduced motion ---------- */
