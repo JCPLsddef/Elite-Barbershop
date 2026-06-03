@@ -75,18 +75,18 @@ export function MobileMenu({ open, onClose, navLinks }: MobileMenuProps) {
             e.stopPropagation();
             onClose();
           }}
-          className="absolute top-7 right-7 text-[32px] leading-none bg-transparent border-0 cursor-pointer transition-[color,transform] duration-300"
+          className="absolute top-7 right-7 flex items-center justify-center w-11 h-11 text-[32px] leading-none bg-transparent border-0 cursor-pointer transition-[color,transform] duration-300"
           style={{
-            color: "#FFD700",
+            color: "var(--color-gold-300)",
             zIndex: 99999999,
             fontFamily: "system-ui, -apple-system, sans-serif",
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.color = "var(--color-gold-400)";
+            e.currentTarget.style.color = "var(--color-gold-50)";
             e.currentTarget.style.transform = "scale(1.15)";
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.color = "#FFD700";
+            e.currentTarget.style.color = "var(--color-gold-300)";
             e.currentTarget.style.transform = "scale(1)";
           }}
         >

@@ -85,7 +85,7 @@
 }
 
 .elite-testimonials-sub {
-  font-size: 14.5px;
+  font-size: 16px;
   line-height: 1.55;
   color: var(--ink-2);
   margin: 0;
@@ -151,10 +151,10 @@
 .testi-text {
   font-family: var(--serif);
   font-style: italic;
-  font-size: 14.5px;
-  line-height: 1.55;
+  font-size: 16px;
+  line-height: 1.6;
   color: var(--ink);
-  margin: 0 0 22px;
+  margin: 0 0 24px;
   text-wrap: pretty;
 }
 
