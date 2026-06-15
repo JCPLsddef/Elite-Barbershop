@@ -78,7 +78,7 @@ const STANDARDS = [
 
 export function ServicesSection() {
   return (
-    <section id="services" className="svc-section">
+    <section id="services" className="elite-services-root svc-section">
       {/* ── Hero Section ──────────────────────────────── */}
       <div className="svc-hero">
         <span className="svc-hero-eyebrow">Services</span>
