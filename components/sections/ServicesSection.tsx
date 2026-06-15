@@ -1,257 +1,76 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { animate, useInView } from "motion/react";
 import Image from "next/image";
 import { BUSINESS } from "@/lib/constants";
-import { ICONS, type IconName, ArrowIcon } from "@/components/sections/services/Icons";
+import { ArrowIcon } from "@/components/sections/services/Icons";
 
-import "@/components/sections/services/styles.css";
-import "@/components/sections/services/services-v6.css";
-
-// ─────────────────────────────────────────────────────────────────────
-// Image library — Shopify CDN existing photos
-// ─────────────────────────────────────────────────────────────────────
-
-const HERO_IMAGE =
-  "https://cdn.shopify.com/s/files/1/0624/6059/2222/files/Facelab_2025-08-18_06-28-56.jpg?v=1755567059";
+import "@/components/sections/services/services-v7.css";
 
 // ─────────────────────────────────────────────────────────────────────
 // Data
 // ─────────────────────────────────────────────────────────────────────
 
-type Service = {
+type SecondaryService = {
   id: string;
-  num: string;
   title: string;
-  icon: IconName;
   desc: string;
   price: number;
   duration: number;
-  image: string;
-  cta: string;
-  star?: boolean;
 };
 
-const SERVICES: Service[] = [
+const SIGNATURE_SERVICE = {
+  title: "Haircut & Beard",
+  desc: "The complete Elite experience. Scissors-over-comb haircut, full beard sculpting, neck lineup, and hot towel finish. 45 minutes of precision work.",
+  price: 50,
+  duration: 45,
+  image: "https://cdn.shopify.com/s/files/1/0624/6059/2222/files/3.jpg?v=1753454379",
+};
+
+const SECONDARY_SERVICES: SecondaryService[] = [
   {
     id: "adult",
-    num: "01",
     title: "Adult Haircut",
-    icon: "scissors",
-    desc: "Precision cut tailored to your hair type, face shape, and style.",
+    desc: "Precision scissors-over-comb cut tailored to your hair type and face shape.",
     price: 40,
     duration: 30,
-    image: "https://cdn.shopify.com/s/files/1/0624/6059/2222/files/4.jpg?v=1753454380",
-    cta: "Book Now",
-  },
-  {
-    id: "haircut-beard",
-    num: "02",
-    title: "Haircut & Beard",
-    icon: "razor",
-    desc: "The full Elite grooming session. Haircut, beard, lineup, finish.",
-    price: 50,
-    duration: 45,
-    image: "https://cdn.shopify.com/s/files/1/0624/6059/2222/files/3.jpg?v=1753454379",
-    cta: "Book Signature",
-    star: true,
   },
   {
     id: "kids",
-    num: "03",
     title: "Kids Haircut",
-    icon: "child",
-    desc: "A clean, patient, and precise experience for younger clients.",
+    desc: "Patient, precise grooming for younger clients. Clean lines and professional finish.",
     price: 30,
     duration: 25,
-    image: "https://cdn.shopify.com/s/files/1/0624/6059/2222/files/2.jpg?v=1753454380",
-    cta: "Book Now",
-  },
-  {
-    id: "neck",
-    num: "04",
-    title: "Neck Lining",
-    icon: "ear",
-    desc: "A sharp refresh to keep your neckline and temple lines clean.",
-    price: 20,
-    duration: 15,
-    image: "https://cdn.shopify.com/s/files/1/0624/6059/2222/files/DSC09256.jpg?v=1753454379",
-    cta: "Book Now",
   },
   {
     id: "beard-neck",
-    num: "05",
     title: "Beard & Neck",
-    icon: "beard",
-    desc: "Complete beard shaping, neck clean-up, and crisp lines.",
+    desc: "Complete beard shaping with precision neck cleanup and crisp temple lines.",
     price: 25,
     duration: 25,
-    image: "https://cdn.shopify.com/s/files/1/0624/6059/2222/files/DSC09289.jpg?v=1753454377",
-    cta: "Book Now",
+  },
+  {
+    id: "neck",
+    title: "Neck Lining",
+    desc: "Quick refresh to maintain sharp neckline and temple definition.",
+    price: 20,
+    duration: 15,
   },
 ];
 
-// ─────────────────────────────────────────────────────────────────────
-// Proof icons
-// ─────────────────────────────────────────────────────────────────────
-
-function IconStar() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M12 3.5l2.6 5.3 5.9.86-4.25 4.15 1 5.85L12 16.9l-5.25 2.77 1-5.85L3.5 9.66l5.9-.86z" />
-    </svg>
-  );
-}
-
-function IconPin() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M12 21s-7-7.5-7-12.5a7 7 0 0114 0c0 5-7 12.5-7 12.5z" />
-      <circle cx="12" cy="8.5" r="2.5" />
-    </svg>
-  );
-}
-
-function IconCalendar() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <rect x="4" y="5" width="16" height="15" rx="1.5" />
-      <line x1="4" y1="9" x2="20" y2="9" />
-      <line x1="8" y1="3" x2="8" y2="6" />
-      <line x1="16" y1="3" x2="16" y2="6" />
-    </svg>
-  );
-}
-
-function IconDiamond() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M6 3h12l3 5-9 13L3 8z" />
-      <path d="M6 3l3 5h6l3-5" />
-      <line x1="9" y1="8" x2="12" y2="21" />
-      <line x1="15" y1="8" x2="12" y2="21" />
-    </svg>
-  );
-}
-
-// Perk icons
-function PerkCrown() {
-  return (
-    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M5 22 L8 11 L13 16 L16 7 L19 16 L24 11 L27 22 Z" />
-      <line x1="5" y1="25" x2="27" y2="25" />
-    </svg>
-  );
-}
-function PerkClock() {
-  return (
-    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <circle cx="16" cy="16" r="11" />
-      <path d="M16 9v7l5 3" />
-    </svg>
-  );
-}
-function PerkTowel() {
-  return (
-    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <rect x="6" y="9" width="20" height="14" rx="1.5" />
-      <path d="M10 9v14M22 9v14" />
-      <path d="M14 6c0-1 1-2 2-2s2 1 2 2" />
-    </svg>
-  );
-}
-function PerkLock() {
-  return (
-    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <rect x="8" y="14" width="16" height="13" rx="1.5" />
-      <path d="M11 14V10a5 5 0 0110 0v4" />
-    </svg>
-  );
-}
-
-// ─────────────────────────────────────────────────────────────────────
-// Atoms
-// ─────────────────────────────────────────────────────────────────────
-
-function CountUp({ to, duration = 0.7 }: { to: number; duration?: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [display, setDisplay] = useState(0);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
-
-  useEffect(() => {
-    if (!inView) return;
-    const controls = animate(0, to, {
-      duration,
-      ease: [0.2, 0.8, 0.2, 1],
-      onUpdate: (v) => setDisplay(Math.round(v)),
-    });
-    return () => controls.stop();
-  }, [inView, to, duration]);
-
-  return <span ref={ref}>{display}</span>;
-}
-
-// ─────────────────────────────────────────────────────────────────────
-// Service card
-// ─────────────────────────────────────────────────────────────────────
-
-function ServiceCard({ s }: { s: Service }) {
-  const Icon = ICONS[s.icon];
-
-  return (
-    <article className={`svc-card ${s.star ? "svc-card--star" : ""}`}>
-      {s.star && <span className="svc-card-pill">Most Booked</span>}
-
-      <div className="svc-card-media">
-        <span className="svc-card-num">{s.num}</span>
-        <Image
-          src={s.image}
-          alt={s.title}
-          width={520}
-          height={520}
-          sizes="(max-width: 900px) 100vw, 280px"
-          className="svc-card-img"
-        />
-        <div className="svc-card-icon" aria-hidden>
-          <Icon />
-        </div>
-      </div>
-
-      <div className="svc-card-body">
-        <h3 className="svc-card-title">{s.title}</h3>
-        <p className="svc-card-desc">{s.desc}</p>
-
-        <div className="svc-card-meta">
-          <span className="svc-card-meta-duration">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <circle cx="8" cy="8" r="6" />
-              <path d="M8 5v3l2 1.5" />
-            </svg>
-            {s.duration} min
-          </span>
-          <span className="svc-card-meta-price">
-            <span className="svc-card-currency">$</span>
-            <span className="svc-card-amount">
-              <CountUp to={s.price} />
-            </span>
-          </span>
-        </div>
-
-        <a
-          href={BUSINESS.booking.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`svc-card-cta ${s.star ? "svc-card-cta--solid" : ""}`}
-          aria-label={`${s.cta}: ${s.title}`}
-        >
-          <span>{s.cta}</span>
-          <ArrowIcon />
-        </a>
-      </div>
-    </article>
-  );
-}
+const STANDARDS = [
+  {
+    title: "Custom Blade Work",
+    desc: "No generic cuts. Every service is personalized to your unique hair type and face shape.",
+  },
+  {
+    title: "By Appointment",
+    desc: "Quality control. Each client gets dedicated time and attention from start to finish.",
+  },
+  {
+    title: "Premium Products",
+    desc: "Only the finest products used. No shortcuts on ingredients or application.",
+  },
+];
 
 // ─────────────────────────────────────────────────────────────────────
 // Main section
@@ -260,134 +79,111 @@ function ServiceCard({ s }: { s: Service }) {
 export function ServicesSection() {
   return (
     <section id="services" className="elite-services-root svc-section">
-      {/* ── Hero band ─────────────────────────────────── */}
+      {/* ── Hero Section ──────────────────────────────── */}
       <div className="svc-hero">
-        <div className="svc-hero-left">
-          <span className="svc-hero-eyebrow">
-            <span className="svc-hero-eyebrow-rule" />
-            Our Services
-          </span>
-          <h2 className="svc-hero-title">
-            Precision grooming,
-            <br />
-            built around <em>you</em>.
-          </h2>
-          <p className="svc-hero-copy">
-            Every service is delivered with precision, attention to detail,
-            and high standards.
-          </p>
+        <span className="svc-hero-eyebrow">Services</span>
+        <h2 className="svc-hero-title">
+          Precision grooming,
+          <br />
+          crafted with intention.
+        </h2>
+        <p className="svc-hero-copy">
+          Every cut is personalized. Every detail matters. This is the Elite standard.
+        </p>
+      </div>
 
-          <ul className="svc-hero-proof">
-            <li>
-              <span className="svc-hero-proof-icon">
-                <IconStar />
-              </span>
-              <span className="svc-hero-proof-l1">5-Star</span>
-              <span className="svc-hero-proof-l2">5-star reviews</span>
-            </li>
-            <li>
-              <span className="svc-hero-proof-icon">
-                <IconPin />
-              </span>
-              <span className="svc-hero-proof-l1">Laval</span>
-              <span className="svc-hero-proof-l2">Chomedey</span>
-            </li>
-            <li>
-              <span className="svc-hero-proof-icon">
-                <IconCalendar />
-              </span>
-              <span className="svc-hero-proof-l1">By</span>
-              <span className="svc-hero-proof-l2">Appointment</span>
-            </li>
-            <li>
-              <span className="svc-hero-proof-icon">
-                <IconDiamond />
-              </span>
-              <span className="svc-hero-proof-l1">Premium</span>
-              <span className="svc-hero-proof-l2">Experience</span>
-            </li>
-          </ul>
+      {/* ── Signature Service ──────────────────────────── */}
+      <div className="svc-signature">
+        <div className="svc-signature-media">
+          <Image
+            src={SIGNATURE_SERVICE.image}
+            alt={SIGNATURE_SERVICE.title}
+            fill
+            sizes="(max-width: 880px) 100vw, 45vw"
+            className="svc-signature-img"
+            priority={false}
+          />
         </div>
 
-        <div className="svc-hero-right">
-          <div className="svc-hero-media">
-            <Image
-              src={HERO_IMAGE}
-              alt="Elite Barbershop — precision haircut in progress"
-              fill
-              sizes="(max-width: 1100px) 100vw, 55vw"
-              className="svc-hero-image"
-              priority={false}
-            />
+        <div className="svc-signature-body">
+          <span className="svc-signature-label">The Signature Experience</span>
+          <h3 className="svc-signature-title">{SIGNATURE_SERVICE.title}</h3>
+          <p className="svc-signature-desc">{SIGNATURE_SERVICE.desc}</p>
+
+          <div className="svc-signature-meta">
+            <div className="svc-signature-meta-item">
+              <span className="svc-signature-meta-label">Duration</span>
+              <span className="svc-signature-meta-value">{SIGNATURE_SERVICE.duration} min</span>
+            </div>
+            <div className="svc-signature-meta-item">
+              <span className="svc-signature-meta-label">Investment</span>
+              <span className="svc-signature-meta-value">
+                <span className="svc-currency">$</span>
+                {SIGNATURE_SERVICE.price}
+              </span>
+            </div>
           </div>
 
-          <aside className="svc-hero-quote" aria-label="Founder quote">
-            <span className="svc-hero-quote-mark" aria-hidden>
-              &ldquo;
-            </span>
-            <p className="svc-hero-quote-text">
-              It&apos;s not just a haircut.
-              <br />
-              It&apos;s the Elite standard.
+          <a
+            href={BUSINESS.booking.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="svc-signature-cta"
+          >
+            <span>Reserve Now</span>
+            <ArrowIcon />
+          </a>
+        </div>
+      </div>
+
+      {/* ── Secondary Services ────────────────────────── */}
+      <span className="svc-secondary-label">Other Services</span>
+      <ul className="svc-secondary-list">
+        {SECONDARY_SERVICES.map((service) => (
+          <li key={service.id} className="svc-secondary-item">
+            <h4 className="svc-secondary-title">{service.title}</h4>
+            <p style={{ margin: 0, fontSize: "14px", color: "var(--ink-dim)" }}>
+              {service.desc}
             </p>
-            <span className="svc-hero-quote-sig">Hadi</span>
-          </aside>
-        </div>
-      </div>
 
-      {/* ── Choose your service eyebrow ───────────────── */}
-      <div className="svc-choose">
-        <span className="svc-choose-rule" aria-hidden />
-        <span className="svc-choose-label">Choose Your Service</span>
-        <span className="svc-choose-rule" aria-hidden />
-      </div>
+            <div className="svc-secondary-meta">
+              <div className="svc-secondary-meta-item">
+                <span className="svc-secondary-meta-label">Time</span>
+                <span className="svc-secondary-meta-value">{service.duration} min</span>
+              </div>
+              <div className="svc-secondary-meta-item">
+                <span className="svc-secondary-meta-label">Price</span>
+                <span className="svc-secondary-meta-value">${service.price}</span>
+              </div>
+            </div>
 
-      {/* ── 5-card photo grid ─────────────────────────── */}
-      <div className="svc-cards">
-        {SERVICES.map((s) => (
-          <ServiceCard key={s.id} s={s} />
+            <a
+              href={BUSINESS.booking.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="svc-secondary-cta"
+            >
+              <span>Book</span>
+              <ArrowIcon />
+            </a>
+          </li>
         ))}
-      </div>
-
-      {/* ── Bottom perks bar ──────────────────────────── */}
-      <ul className="svc-perks" aria-label="What sets us apart">
-        <li>
-          <span className="svc-perk-icon">
-            <PerkCrown />
-          </span>
-          <div>
-            <span className="svc-perk-l1">Premium Products</span>
-            <span className="svc-perk-l2">Only the best.</span>
-          </div>
-        </li>
-        <li>
-          <span className="svc-perk-icon">
-            <PerkClock />
-          </span>
-          <div>
-            <span className="svc-perk-l1">On Time. Every Time.</span>
-            <span className="svc-perk-l2">Respect for your time.</span>
-          </div>
-        </li>
-        <li>
-          <span className="svc-perk-icon">
-            <PerkTowel />
-          </span>
-          <div>
-            <span className="svc-perk-l1">Hot Towel Finish</span>
-            <span className="svc-perk-l2">For that Elite feel.</span>
-          </div>
-        </li>
-        <li>
-          <span className="svc-perk-icon">
-            <PerkLock />
-          </span>
-          <div>
-            <span className="svc-perk-l1">Private &amp; Clean</span>
-            <span className="svc-perk-l2">Comfort and privacy.</span>
-          </div>
-        </li>
       </ul>
+
+      {/* ── Standards / Why Elite ──────────────────────── */}
+      <div className="svc-standards">
+        <span className="svc-standards-label">What Sets Us Apart</span>
+        <h3 className="svc-standards-title">The Elite Standard</h3>
+
+        <ul className="svc-standards-list">
+          {STANDARDS.map((standard, i) => (
+            <li key={i} className="svc-standards-item">
+              <h4 className="svc-standards-item-title">{standard.title}</h4>
+              <p className="svc-standards-item-desc">{standard.desc}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
